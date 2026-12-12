@@ -10,7 +10,7 @@
 
 🔗 **[Інтерактивний дашборд у Looker Studio](https://datastudio.google.com/reporting/cead2f1d-4bf3-4d0c-ac52-4530b994ee35)** · 📄 **[Повний звіт з висновками](report.pdf)**
 
-[![Дашборд: натисніть, щоб відкрити інтерактивну версію](images/dashboard.png)](https://datastudio.google.com/reporting/cead2f1d-4bf3-4d0c-ac52-4530b994ee35)
+[![Дашборд: натисніть, щоб відкрити інтерактивну версію](dashboard.jpg)](https://datastudio.google.com/reporting/cead2f1d-4bf3-4d0c-ac52-4530b994ee35)
 
 *Натисніть на зображення, щоб відкрити інтерактивний дашборд.*
 
@@ -41,17 +41,17 @@
 <details>
 <summary>Скріншоти інших сторінок</summary>
 
-![Вік: коти й собаки](images/page2_age.png)
+![Вік: коти й собаки](page2_age.jpg)
 
-![Джерела й стерилізація](images/page3_sources.png)
+![Джерела й стерилізація](page3_sources.jpg)
 
-![Цифри за місяцями](images/page4_table.png)
+![Цифри за місяцями](page4_table.jpg)
 
 </details>
 
 ## Що зроблено
 
-1. **Очищення даних** (`sql/00_intakes_clean_view.sql`) — один VIEW, з яким працюють усі запити:
+1. **Очищення даних** (`00_intakes_clean_view.sql`) — один VIEW, з яким працюють усі запити:
    - дату `Source Date`, збережену текстом, перетворено на дату (`PARSE_TIMESTAMP`) і місяць;
    - Kitten об'єднано з Cat, Puppy з Dog, свійських і диких птахів та рептилій зведено за видом; без цього кількість котів була б занижена на 1 632;
    - вік тварини на момент надходження пораховано за датою народження (`DATE_DIFF`);
@@ -67,25 +67,25 @@
 
 | Файл | Питання |
 |---|---|
-| [00_intakes_clean_view.sql](sql/00_intakes_clean_view.sql) | Очищений шар даних |
-| [01_intakes_by_type.sql](sql/01_intakes_by_type.sql) | Які тварини надходять найчастіше? |
-| [02_intake_sources.sql](sql/02_intake_sources.sql) | Через які канали? |
-| [03_monthly_intakes.sql](sql/03_monthly_intakes.sql) | Скільки надходжень щомісяця? |
-| [04_month_over_month.sql](sql/04_month_over_month.sql) | Як змінюється кількість до попереднього місяця? |
-| [05_top_breeds.sql](sql/05_top_breeds.sql) | Топ-3 породи котів і собак |
-| [06_spay_neuter_share.sql](sql/06_spay_neuter_share.sql) | Яка частка вже стерилізованих? |
-| [07_repeat_intakes.sql](sql/07_repeat_intakes.sql) | Чи повертаються тварини повторно? |
-| [08_data_quality.sql](sql/08_data_quality.sql) | Наскільки повні дані? |
-| [09_dashboard_table.sql](sql/09_dashboard_table.sql) | Таблиця для дашборду |
-| [10_kittens_seasonality.sql](sql/10_kittens_seasonality.sql) | Чи створюють сезонність кошенята? |
-| [11_dashboard_details.sql](sql/11_dashboard_details.sql) | Таблиця для дашборду: вік, джерела, стерилізація |
-| [12_repeat_intakes_dashboard.sql](sql/12_repeat_intakes_dashboard.sql) | Таблиця для дашборду: повторні надходження |
+| [00_intakes_clean_view.sql](00_intakes_clean_view.sql) | Очищений шар даних |
+| [01_intakes_by_type.sql](01_intakes_by_type.sql) | Які тварини надходять найчастіше? |
+| [02_intake_sources.sql](02_intake_sources.sql) | Через які канали? |
+| [03_monthly_intakes.sql](03_monthly_intakes.sql) | Скільки надходжень щомісяця? |
+| [04_month_over_month.sql](04_month_over_month.sql) | Як змінюється кількість до попереднього місяця? |
+| [05_top_breeds.sql](05_top_breeds.sql) | Топ-3 породи котів і собак |
+| [06_spay_neuter_share.sql](06_spay_neuter_share.sql) | Яка частка вже стерилізованих? |
+| [07_repeat_intakes.sql](07_repeat_intakes.sql) | Чи повертаються тварини повторно? |
+| [08_data_quality.sql](08_data_quality.sql) | Наскільки повні дані? |
+| [09_dashboard_table.sql](09_dashboard_table.sql) | Таблиця для дашборду |
+| [10_kittens_seasonality.sql](10_kittens_seasonality.sql) | Чи створюють сезонність кошенята? |
+| [11_dashboard_details.sql](11_dashboard_details.sql) | Таблиця для дашборду: вік, джерела, стерилізація |
+| [12_repeat_intakes_dashboard.sql](12_repeat_intakes_dashboard.sql) | Таблиця для дашборду: повторні надходження |
 
 ## Як відтворити
 
 1. Завантажити CSV-файл [Austin Animal Center Intakes](https://catalog.data.gov/dataset/austin-animal-center-intakes) у Google BigQuery як таблицю.
 2. Замінити в запитах назву проєкту й таблиці (`portfolio-516415.Intakes.table1`) на свої.
-3. Запустити `sql/00_intakes_clean_view.sql`, щоб створити VIEW `intakes_clean`, а потім решту запитів у будь-якому порядку.
+3. Запустити `00_intakes_clean_view.sql`, щоб створити VIEW `intakes_clean`, а потім решту запитів у будь-якому порядку.
 
 ## Обмеження і наступні кроки
 
