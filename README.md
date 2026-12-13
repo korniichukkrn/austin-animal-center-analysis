@@ -6,11 +6,11 @@
 
 **Інструменти:** SQL (Google BigQuery), Looker Studio, Google Sheets
 
-**Дані:** 20 002 надходження (19 176 унікальних тварин), травень 2025 – листопад 2026 ([Austin Animal Center Intakes, data.gov](https://catalog.data.gov/dataset/austin-animal-center-intakes))
+**Дані:** 20 002 надходження (19 176 унікальних тварин), 5 травня 2025 – 30 листопада 2026; знімок вивантажено 1 грудня 2026 ([Austin Animal Center Intakes, data.gov](https://catalog.data.gov/dataset/austin-animal-center-intakes))
 
 🔗 **[Інтерактивний дашборд у Looker Studio](https://datastudio.google.com/reporting/cead2f1d-4bf3-4d0c-ac52-4530b994ee35)** · 📄 **[Повний звіт з висновками](report.pdf)**
 
-[![Дашборд: натисніть, щоб відкрити інтерактивну версію](dashboard.jpg)](https://datastudio.google.com/reporting/cead2f1d-4bf3-4d0c-ac52-4530b994ee35)
+[![Дашборд: натисніть, щоб відкрити інтерактивну версію](images/dashboard.jpg)](https://datastudio.google.com/reporting/cead2f1d-4bf3-4d0c-ac52-4530b994ee35)
 
 *Натисніть на зображення, щоб відкрити інтерактивний дашборд.*
 
@@ -21,11 +21,11 @@
 | **57%** | надходжень становлять коти, **38%** — собаки |
 | **82%** | тварин потрапляють у притулок трьома каналами: Stray (знайдені на вулиці, 32,1%), ACO – Impound (вилучені інспектором, 27,1%), Community Animal – Program (програма для вуличних тварин, 22,9%) |
 | **×2,3** | пік у червні 2026 (1 520 надходжень) порівняно з мінімумом у грудні 2025 (649) |
-| **×10** | різниця між мінімумом і піком надходжень молодих котів (69 у лютому проти 704 у червні 2026); дорослих котів 146–278 на місяць без вираженого сезону |
+| **×11** | різниця між мінімумом і піком надходжень молодих котів (62 у лютому проти 692 у червні 2026); дорослих котів 146–278 на місяць без вираженого сезону, у собак вираженого літнього піку немає |
 | **×3** | собаки повертаються в притулок утричі частіше за котів (6,9% проти 2,1% унікальних тварин) |
 | **17%** | дорослих котів і собак надходять уже стерилізованими, а серед молодняку менше 1%; загальна частка (7% котів, 12% собак) занижена через велику кількість молодих тварин |
 
-**Знахідка про якість даних:** до липня 2026 молодих котів майже завжди записували як Cat, а з серпня переважно як Kitten (91% у листопаді). Тому для аналізу вік рахується за датою народження, а не за полем `Type`.
+**Знахідка про якість даних:** поле `Type` (Kitten/Cat, Puppy/Dog), найімовірніше, оновлюється з віком тварини: коли кошеня доростає, його запис змінюється на Cat. Тому позначка показує вікову стадію на дату вивантаження, а не на момент надходження, і для історичного аналізу вона ненадійна. Вік у проєкті рахується за датою народження.
 
 **Що це означає для притулку:** штат, місця, корм і ліки варто готувати заздалегідь, до квітня–червня; стерилізація залишається постійною статтею витрат, бо майже всі тварини надходять нестерилізованими.
 
@@ -41,17 +41,17 @@
 <details>
 <summary>Скріншоти інших сторінок</summary>
 
-![Вік: коти й собаки](page2_age.jpg)
+![Вік: коти й собаки](images/page2_age.jpg)
 
-![Джерела й стерилізація](page3_sources.jpg)
+![Джерела й стерилізація](images/page3_sources.jpg)
 
-![Цифри за місяцями](page4_table.jpg)
+![Цифри за місяцями](images/page4_table.jpg)
 
 </details>
 
 ## Що зроблено
 
-1. **Очищення даних** (`00_intakes_clean_view.sql`) — один VIEW, з яким працюють усі запити:
+1. **Очищення даних** (`sql/00_intakes_clean_view.sql`) — один VIEW, з яким працюють усі запити:
    - дату `Source Date`, збережену текстом, перетворено на дату (`PARSE_TIMESTAMP`) і місяць;
    - Kitten об'єднано з Cat, Puppy з Dog, свійських і диких птахів та рептилій зведено за видом; без цього кількість котів була б занижена на 1 632;
    - вік тварини на момент надходження пораховано за датою народження (`DATE_DIFF`);
@@ -67,25 +67,27 @@
 
 | Файл | Питання |
 |---|---|
-| [00_intakes_clean_view.sql](00_intakes_clean_view.sql) | Очищений шар даних |
-| [01_intakes_by_type.sql](01_intakes_by_type.sql) | Які тварини надходять найчастіше? |
-| [02_intake_sources.sql](02_intake_sources.sql) | Через які канали? |
-| [03_monthly_intakes.sql](03_monthly_intakes.sql) | Скільки надходжень щомісяця? |
-| [04_month_over_month.sql](04_month_over_month.sql) | Як змінюється кількість до попереднього місяця? |
-| [05_top_breeds.sql](05_top_breeds.sql) | Топ-3 породи котів і собак |
-| [06_spay_neuter_share.sql](06_spay_neuter_share.sql) | Яка частка вже стерилізованих? |
-| [07_repeat_intakes.sql](07_repeat_intakes.sql) | Чи повертаються тварини повторно? |
-| [08_data_quality.sql](08_data_quality.sql) | Наскільки повні дані? |
-| [09_dashboard_table.sql](09_dashboard_table.sql) | Таблиця для дашборду |
-| [10_kittens_seasonality.sql](10_kittens_seasonality.sql) | Чи створюють сезонність кошенята? |
-| [11_dashboard_details.sql](11_dashboard_details.sql) | Таблиця для дашборду: вік, джерела, стерилізація |
-| [12_repeat_intakes_dashboard.sql](12_repeat_intakes_dashboard.sql) | Таблиця для дашборду: повторні надходження |
+| [00_intakes_clean_view.sql](sql/00_intakes_clean_view.sql) | Очищений шар даних |
+| [01_intakes_by_type.sql](sql/01_intakes_by_type.sql) | Які тварини надходять найчастіше? |
+| [02_intake_sources.sql](sql/02_intake_sources.sql) | Через які канали? |
+| [03_monthly_intakes.sql](sql/03_monthly_intakes.sql) | Скільки надходжень щомісяця? |
+| [04_month_over_month.sql](sql/04_month_over_month.sql) | Як змінюється кількість до попереднього місяця? |
+| [05_top_breeds.sql](sql/05_top_breeds.sql) | Топ-3 породи котів і собак |
+| [06_spay_neuter_share.sql](sql/06_spay_neuter_share.sql) | Яка частка вже стерилізованих? |
+| [07_repeat_intakes.sql](sql/07_repeat_intakes.sql) | Чи повертаються тварини повторно? |
+| [08_data_quality.sql](sql/08_data_quality.sql) | Наскільки повні дані? |
+| [09_dashboard_table.sql](sql/09_dashboard_table.sql) | Таблиця для дашборду |
+| [10_kittens_seasonality.sql](sql/10_kittens_seasonality.sql) | Чи створюють сезонність кошенята? |
+| [11_dashboard_details.sql](sql/11_dashboard_details.sql) | Таблиця для дашборду: вік, джерела, стерилізація |
+| [12_repeat_intakes_dashboard.sql](sql/12_repeat_intakes_dashboard.sql) | Таблиця для дашборду: повторні надходження |
 
 ## Як відтворити
 
-1. Завантажити CSV-файл [Austin Animal Center Intakes](https://catalog.data.gov/dataset/austin-animal-center-intakes) у Google BigQuery як таблицю.
+1. Завантажити в Google BigQuery як таблицю файл [`data/austin_animal_center_intakes_2026-12-01.csv`](data/austin_animal_center_intakes_2026-12-01.csv). Це знімок даних, з яким зроблено аналіз (вивантажено 1 грудня 2026 року з [Austin Animal Center Intakes](https://catalog.data.gov/dataset/austin-animal-center-intakes)).
 2. Замінити в запитах назву проєкту й таблиці (`portfolio-516415.Intakes.table1`) на свої.
-3. Запустити `00_intakes_clean_view.sql`, щоб створити VIEW `intakes_clean`, а потім решту запитів у будь-якому порядку.
+3. Запустити `sql/00_intakes_clean_view.sql`, щоб створити VIEW `intakes_clean`, а потім решту запитів у будь-якому порядку.
+
+Зі знімком результати збігатимуться з наведеними тут. Актуальне джерело оновлюється щогодини й змінює старі записи, тому з новим вивантаженням цифри трохи відрізнятимуться.
 
 ## Обмеження і наступні кроки
 
