@@ -16,3 +16,24 @@ FROM `portfolio-516415.Intakes.intakes_clean`
 GROUP BY `Source Name`
 HAVING COUNT(*) >= 100
 ORDER BY no_name_pct DESC;
+
+-- Q8c. Чи є записи тієї самої тварини з інтервалом менше доби (ймовірні дублікати)?
+WITH g AS (
+  SELECT `Animal ID`, intake_ts, `Source Name`,
+         TIMESTAMP_DIFF(intake_ts,
+           LAG(intake_ts) OVER (PARTITION BY `Animal ID` ORDER BY intake_ts),
+           HOUR) AS hours_since_prev
+  FROM `portfolio-516415.Intakes.intakes_clean`
+)
+SELECT *
+FROM g
+WHERE hours_since_prev < 24
+ORDER BY `Animal ID`, intake_ts;
+
+-- Q8d. Наскільки заповнене поле стану здоров'я при надходженні?
+SELECT `Intake Health Condition`,
+       COUNT(*) AS intakes,
+       COUNTIF(animal_group_main = 'Wildlife') AS wildlife
+FROM `portfolio-516415.Intakes.intakes_clean`
+GROUP BY `Intake Health Condition`
+ORDER BY intakes DESC;
